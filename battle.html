@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대결 | KAIST 새마을 RPG</title>
+  <meta name="description" content="KAIST 새마을 RPG 캐릭터 1:1 능력치 대결" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/battle.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html" class="logo">⚔️ KAIST 새마을 RPG</a>
+    <ul>
+      <li><a href="index.html">캐릭터</a></li>
+      <li><a href="ranking.html">랭킹</a></li>
+      <li><a href="battle.html" class="active">대결</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title battle-title">⚔️ BATTLE ARENA</h1>
+
+    <section class="arena">
+      <div class="fighter panel" id="fighter-a">
+        <label for="select-a">PLAYER 1</label>
+        <select id="select-a"></select>
+        <div class="f-body"></div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="fighter panel" id="fighter-b">
+        <label for="select-b">PLAYER 2</label>
+        <select id="select-b"></select>
+        <div class="f-body"></div>
+      </div>
+    </section>
+
+    <div class="battle-actions">
+      <button class="fight-btn" id="fight-btn">⚡ FIGHT! ⚡</button>
+    </div>
+
+    <section class="panel log" id="battle-log" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="site-footer">© KAIST 새마을 RPG Team</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/battle.js"></script>
+</body>
+</html>

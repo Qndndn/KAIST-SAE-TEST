@@ -1,0 +1,169 @@
+/* 랭킹 페이지 전용 스타일 */
+body { --theme: var(--accent); }
+
+/* ---------- 헤더 ---------- */
+.rank-header { text-align: center; margin-bottom: 28px; }
+.rank-eyebrow { color: var(--theme); letter-spacing: 6px; font-weight: 700; font-size: .8rem; transition: color .4s; }
+.rank-title {
+  margin: 6px 0 8px;
+  font-size: 3rem;
+  background: linear-gradient(180deg, #fff6c8 0%, var(--gold) 45%, #c78a12 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(255, 200, 60, .35));
+}
+.rank-sub { color: var(--text-dim); }
+
+/* ---------- 탭 ---------- */
+.rank-tabs {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.rank-tab {
+  --tab-color: var(--accent);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 16px; border-radius: 999px;
+  color: var(--text-dim); font-weight: 700; font-size: .95rem;
+  background: var(--panel); border: 1px solid var(--panel-border);
+  transition: transform .2s, color .2s, background .2s, box-shadow .2s, border-color .2s;
+}
+.rank-tab:hover { color: var(--text); transform: translateY(-2px); border-color: var(--tab-color); }
+.rank-tab.active {
+  color: #120b2a;
+  background: var(--tab-color);
+  border-color: var(--tab-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tab-color) 30%, transparent),
+              0 8px 24px color-mix(in srgb, var(--tab-color) 45%, transparent);
+}
+.tab-icon { font-size: 1.1rem; }
+
+/* ---------- 시상대 ---------- */
+.podium {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  align-items: end; gap: 16px;
+  max-width: 760px; margin: 0 auto 40px;
+}
+.podium-spot {
+  --m: var(--gold);
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  animation: rise .6s cubic-bezier(.2, .9, .3, 1.3) both;
+  transition: transform .25s;
+}
+.podium-spot:hover { transform: translateY(-6px); }
+.podium-spot.gold   { --m: var(--gold); }
+.podium-spot.silver { --m: var(--silver); }
+.podium-spot.bronze { --m: var(--bronze); }
+
+.crown { font-size: 2.2rem; animation: float 2.4s ease-in-out infinite; margin-bottom: -6px; }
+
+.avatar {
+  width: 96px; height: 96px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 3rem;
+  background: radial-gradient(circle at 30% 30%, #ffffff22, #00000055), var(--bg-1);
+  border: 4px solid var(--m);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--m) 60%, transparent);
+  margin-bottom: 10px;
+}
+.place-1 .avatar { width: 120px; height: 120px; font-size: 3.8rem; animation: glow 2s ease-in-out infinite; }
+
+.p-name { font-weight: 900; font-size: 1.15rem; }
+.p-title { color: var(--text-dim); font-size: .8rem; margin: 2px 0 6px; }
+.p-score { font-weight: 900; color: var(--m); font-size: 1.1rem; margin-bottom: 10px; }
+.p-score small { color: var(--text-dim); font-weight: 500; font-size: .75rem; }
+
+.pedestal {
+  position: relative; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: 14px;
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(180deg, var(--m), color-mix(in srgb, var(--m) 45%, #000));
+  box-shadow: inset 0 2px 0 #ffffff88, inset 0 -6px 12px #00000040, var(--shadow);
+  overflow: hidden;
+}
+.pedestal::after { /* 반짝임 */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #ffffff66 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: shine 3.5s ease-in-out infinite;
+}
+.place-1 .pedestal { height: 170px; }
+.place-2 .pedestal { height: 125px; }
+.place-3 .pedestal { height: 95px; }
+.p-rank { font-family: var(--font-title); font-size: 3rem; color: #1a1033; text-shadow: 0 2px 0 #ffffff88; line-height: 1; }
+.tie { font-size: .7rem; font-weight: 700; color: #1a1033; background: #ffffffaa; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
+
+/* ---------- 리스트 ---------- */
+.rank-list-wrap { padding: 8px; max-width: 860px; margin: 0 auto; }
+.rank-list-head, .rank-row a {
+  display: grid; grid-template-columns: 70px 1fr minmax(180px, 38%);
+  align-items: center; gap: 12px;
+}
+.rank-list-head { padding: 10px 16px; color: var(--text-dim); font-size: .8rem; font-weight: 700; letter-spacing: 1px; }
+.col-score { text-align: right; }
+.rank-list { list-style: none; }
+.rank-row { animation: slideIn .45s ease both; }
+.rank-row a {
+  padding: 12px 16px; border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.rank-row a:hover {
+  background: color-mix(in srgb, var(--theme) 10%, transparent);
+  border-color: color-mix(in srgb, var(--theme) 40%, transparent);
+  transform: translateX(4px);
+}
+.rank-row + .rank-row { border-top: 1px solid #ffffff0d; }
+
+.r-rank { font-family: var(--font-title); font-size: 1.6rem; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+.r-rank em { font-family: var(--font-body); font-style: normal; font-size: .65rem; font-weight: 700; color: var(--theme); border: 1px solid var(--theme); border-radius: 999px; padding: 1px 6px; }
+.r-char { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.r-avatar { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; background: var(--bg-1); border: 2px solid var(--panel-border); }
+.r-info { display: flex; flex-direction: column; min-width: 0; }
+.r-info small { color: var(--text-dim); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-score { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+.r-score b { min-width: 36px; text-align: right; font-size: 1.1rem; }
+.bar { flex: 1; height: 8px; background: #ffffff14; border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; box-shadow: 0 0 10px currentColor; animation: fill .8s ease both; transform-origin: left; }
+
+.grade { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; font-weight: 900; font-size: .85rem; color: #120b2a; }
+.g-S { background: linear-gradient(135deg, #ffe680, #ff9d2e); }
+.g-A { background: #c79bff; }
+.g-B { background: #5cc8ff; }
+.g-C { background: #6ee7a8; }
+.g-D { background: #a9a3cc; }
+.empty { text-align: center; color: var(--text-dim); padding: 24px; }
+
+/* ---------- 애니메이션 ---------- */
+@keyframes rise   { from { opacity: 0; transform: translateY(40px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes slideIn{ from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+@keyframes fill   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes float  { 50% { transform: translateY(-6px) rotate(-6deg); } }
+@keyframes shine  { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes glow   { 50% { box-shadow: 0 0 44px color-mix(in srgb, var(--gold) 85%, transparent); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 640px) {
+  .rank-title { font-size: 2.2rem; }
+  .rank-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 6px; scrollbar-width: none; }
+  .rank-tab { flex: none; padding: 8px 12px; font-size: .85rem; }
+  .podium { gap: 8px; }
+  .avatar { width: 64px; height: 64px; font-size: 2rem; border-width: 3px; }
+  .place-1 .avatar { width: 80px; height: 80px; font-size: 2.6rem; }
+  .p-name { font-size: .95rem; }
+  .p-title { display: none; }
+  .p-score { font-size: .9rem; }
+  .p-score small { display: none; }
+  .place-1 .pedestal { height: 120px; }
+  .place-2 .pedestal { height: 90px; }
+  .place-3 .pedestal { height: 70px; }
+  .p-rank { font-size: 2.2rem; }
+  .rank-list-head { display: none; }
+  .rank-row a { grid-template-columns: 44px 1fr auto; padding: 10px; gap: 8px; }
+  .r-rank { font-size: 1.3rem; flex-direction: column; gap: 0; }
+  .r-avatar { width: 36px; height: 36px; font-size: 1.2rem; }
+  .bar { display: none; }
+}

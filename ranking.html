@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>능력치 랭킹 | KAIST 새마을 RPG</title>
+  <meta name="description" content="KAIST 새마을 RPG 캐릭터들의 종합 및 능력치별 명예의 전당 랭킹" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link rel="stylesheet" href="css/ranking.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a href="index.html" class="logo">⚔️ KAIST 새마을 RPG</a>
+    <ul>
+      <li><a href="index.html">캐릭터</a></li>
+      <li><a href="ranking.html" class="active">랭킹</a></li>
+      <li><a href="battle.html">대결</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <header class="rank-header">
+      <p class="rank-eyebrow">✦ HALL OF FAME ✦</p>
+      <h1 class="page-title rank-title">명예의 전당</h1>
+      <p class="rank-sub">최강의 새마을 용사는 누구인가? 능력치별 순위를 확인하세요.</p>
+    </header>
+
+    <div class="rank-tabs" id="rank-tabs" role="tablist" aria-label="능력치 선택"></div>
+
+    <section class="podium" id="podium" aria-label="상위 3명"></section>
+
+    <section class="panel rank-list-wrap" aria-label="전체 순위">
+      <div class="rank-list-head">
+        <span>순위</span><span>캐릭터</span><span class="col-score">점수</span>
+      </div>
+      <ol class="rank-list" id="rank-list"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">© KAIST 새마을 RPG Team</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/ranking.js"></script>
+</body>
+</html>
