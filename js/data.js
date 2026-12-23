@@ -14,23 +14,23 @@ window.STATS = [
   { key: "agility",      label: "민첩성", icon: "⚡", color: "#c79bff" },
 ];
 
-/** 캐릭터 목록 (능력치 0~100) */
+/** 캐릭터 목록 (능력치 0~100). title 형식: "소속(학과나 지역) · 꾸밈말 + 별명" */
 window.characters = [
-  { id: "lsc", name: "이승찬", title: "반도체시스템공학과 · 울트라 최강 지성 · 필로소피어 철인", emoji: "🌌",
+  { id: "lsc", name: "이승찬", title: "반도체시스템공학과 · 사유하는 철인", emoji: "🌌",
     stats: { intelligence: 100, power: 100, personality: 100, strength: 100, stamina: 100, luck: 100, agility: 100 } },
-  { id: "khj", name: "권효진", title: "전산학부 · 전지전능 멀티버스 최상 · 장신 쿨뷰티", emoji: "👑",
+  { id: "khj", name: "권효진", title: "전산학부 · 얼음빛 전략가", emoji: "👑",
     stats: { intelligence: 99, power: 97, personality: 98, strength: 96, stamina: 97, luck: 99, agility: 98 } },
-  { id: "csh", name: "최세현", title: "반도체시스템공학과 · 카이스트 최고", emoji: "💎",
+  { id: "csh", name: "최세현", title: "반도체시스템공학과 · 빈틈없는 승부사", emoji: "💎",
     stats: { intelligence: 92, power: 85, personality: 88, strength: 84, stamina: 86, luck: 85, agility: 87 } },
-  { id: "ssh", name: "송수환", title: "바이오및뇌공학과 · 매드 사이언티스트 (예비 박사 7관왕 · 로봇 보유)", emoji: "🤖",
+  { id: "ssh", name: "송수환", title: "바이오및뇌공학과 · 유쾌한 발명가", emoji: "🤖",
     stats: { intelligence: 97, power: 80, personality: 70, strength: 72, stamina: 82, luck: 78, agility: 75 } },
-  { id: "kjw", name: "김지원", title: "평범 인간", emoji: "🙂",
+  { id: "kjw", name: "김지원", title: "동두천 · 끈질긴 도전자", emoji: "🙂",
     stats: { intelligence: 55, power: 48, personality: 60, strength: 50, stamina: 52, luck: 47, agility: 53 } },
-  { id: "jjh", name: "정재홍", title: "평범 인간", emoji: "😐",
+  { id: "jjh", name: "정재홍", title: "광주 · 우직한 버팀목", emoji: "😐",
     stats: { intelligence: 52, power: 55, personality: 50, strength: 56, stamina: 49, luck: 51, agility: 48 } },
-  { id: "oys", name: "오윤서", title: "평범 인간", emoji: "🙂",
+  { id: "oys", name: "오윤서", title: "강릉 · 활기찬 파도잡이", emoji: "🙂",
     stats: { intelligence: 54, power: 45, personality: 58, strength: 46, stamina: 55, luck: 53, agility: 56 } },
-  { id: "jhs", name: "정희석", title: "평범 인간", emoji: "😶",
+  { id: "jhs", name: "정희석", title: "제주 · 느긋한 바람지기", emoji: "😶",
     stats: { intelligence: 50, power: 52, personality: 54, strength: 53, stamina: 51, luck: 55, agility: 50 } },
 ];
 

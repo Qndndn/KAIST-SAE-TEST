@@ -12,6 +12,7 @@
   <nav class="site-nav">
     <a href="index.html" class="logo">⚔️ KAIST 새마을 RPG</a>
     <ul>
+      <li><a href="game.html">원정</a></li>
       <li><a href="index.html">캐릭터</a></li>
       <li><a href="ranking.html">랭킹</a></li>
       <li><a href="battle.html" class="active">대결</a></li>
@@ -37,6 +38,7 @@
 
     <div class="battle-actions">
       <button class="fight-btn" id="fight-btn">⚡ FIGHT! ⚡</button>
+      <p class="pixel-link"><a href="game.html?mode=versus" id="pixel-link">🎮 픽셀 전투로 직접 싸우기</a></p>
     </div>
 
     <section class="panel log" id="battle-log" aria-live="polite" hidden></section>
@@ -45,6 +47,10 @@
   <footer class="site-footer">© KAIST 새마을 RPG Team</footer>
 
   <script src="js/data.js"></script>
+  <script src="js/game/core.js"></script>
+  <script src="js/game/pixel.js"></script>
+  <script src="js/game/sprites.js"></script>
+  <script src="js/pixel-site.js"></script>
   <script src="js/battle.js"></script>
 </body>
 </html>

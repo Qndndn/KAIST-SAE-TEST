@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KAIST 새마을 RPG | 전국 원정</title>
+  <meta name="description" content="대한민국 지도 위에서 펼쳐지는 픽셀 RPG. 전국의 새마을 용사를 꺾고 KAIST의 거위 대왕에게 도전하세요." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <!-- 픽셀 글꼴 Galmuri (SIL OFL). 인터넷이 느리거나 끊겨도 게임이 멈추지 않도록 main.js 에서 켭니다 -->
+  <link id="pixel-font" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="screen" aria-label="게임 화면"></canvas>
+    <div id="ui"></div>
+    <div class="fade on" aria-hidden="true"></div>
+    <noscript><p class="noscript">이 게임은 JavaScript가 필요합니다. 브라우저 설정에서 켜 주세요.</p></noscript>
+  </main>
+
+  <!-- 공용 캐릭터 데이터 -->
+  <script src="js/data.js"></script>
+  <!-- 엔진 → 그림 → 세계 → 전투 → 장면 순서로 읽어야 합니다 -->
+  <script src="js/game/core.js"></script>
+  <script src="js/game/pixel.js"></script>
+  <script src="js/game/sprites.js"></script>
+  <script src="js/game/monsters.js"></script>
+  <script src="js/game/world.js"></script>
+  <script src="js/game/korea.js"></script>
+  <script src="js/game/stages.js"></script>
+  <script src="js/game/audio.js"></script>
+  <script src="js/game/rules.js"></script>
+  <script src="js/game/fx.js"></script>
+  <script src="js/game/ui.js"></script>
+  <script src="js/game/battle.js"></script>
+  <script src="js/game/skills.js"></script>
+  <script src="js/game/scenes.js"></script>
+  <script src="js/game/map.js"></script>
+  <script src="js/game/main.js"></script>
+</body>
+</html>

@@ -14,7 +14,7 @@
 }
 @keyframes drift { to { background-position: 400px 800px; } }
 
-.hero { text-align: center; padding: 60px 0 70px; }
+.hero { text-align: center; padding: 48px 0 84px; }
 .hero-eyebrow { color: var(--accent); letter-spacing: 5px; font-weight: 700; font-size: .85rem; animation: blink 1.4s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .35; } }
 .hero-title {
@@ -28,7 +28,7 @@
   animation: rainbow 6s linear infinite;
 }
 @keyframes rainbow { to { background-position: 300% 0; } }
-.hero-sub { color: var(--text-dim); max-width: 520px; margin: 0 auto 30px; line-height: 1.7; }
+.hero-sub { color: var(--text-dim); max-width: 560px; margin: 0 auto 30px; line-height: 1.7; word-break: keep-all; }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 .btn { padding: 14px 26px; border-radius: 14px; font-weight: 900; transition: transform .2s, box-shadow .2s; }
@@ -36,11 +36,12 @@
 .btn-primary { background: linear-gradient(135deg, #ffd34d, #ff8a4c); color: #1a1033; box-shadow: 0 10px 30px #ff8a4c55; }
 .btn-ghost { border: 1px solid var(--panel-border); background: var(--panel); }
 
+#roster { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .section-title { font-family: var(--font-title); font-size: 1.8rem; margin-bottom: 20px; }
 .roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
 
 .card {
-  position: relative; display: block; padding: 22px 20px 18px;
+  position: relative; display: flex; flex-direction: column; padding: 22px 20px 18px;
   border-radius: var(--radius); background: var(--panel); border: 1px solid var(--panel-border);
   overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s;
   animation: pop .5s ease both;
@@ -54,15 +55,44 @@
 @keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.96); } }
 
 .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; position: relative; }
-.card-emoji { font-size: 2.6rem; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; background: var(--bg-1); border: 2px solid var(--panel-border); }
+.card-emoji { flex: none; overflow: hidden; font-size: 2.6rem; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; background: var(--bg-1); border: 2px solid var(--panel-border); }
 .card h3 { font-size: 1.15rem; }
-.card small { color: var(--text-dim); }
-.card-grade { margin-left: auto; font-family: var(--font-title); font-size: 1.6rem; color: var(--accent); }
+.card small { display: block; margin-top: 2px; font-size: .8rem; line-height: 1.5; color: var(--text-dim); }
+.card small span { display: block; word-break: keep-all; }
+.card-grade { position: absolute; top: -4px; right: 0; line-height: 1.2; font-family: var(--font-title); font-size: 1.6rem; color: var(--accent); }
 
 .mini-stats { display: grid; gap: 6px; position: relative; }
 .mini-stat { display: grid; grid-template-columns: 56px 1fr 26px; align-items: center; gap: 8px; font-size: .78rem; color: var(--text-dim); }
 .mini-stat .bar { height: 6px; background: #ffffff14; border-radius: 9px; overflow: hidden; }
 .mini-stat .bar i { display: block; height: 100%; border-radius: inherit; }
 .mini-stat b { color: var(--text); text-align: right; }
-.card-foot { display: flex; justify-content: space-between; margin-top: 14px; font-size: .85rem; position: relative; }
-.card-foot span:last-child { color: var(--accent); font-weight: 700; }
+.card-emoji img { width: 60px; height: 60px; image-rendering: pixelated; }
+.card-foot { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; font-size: .85rem; }
+.card-foot > span { margin-right: auto; }
+.card-sub { position: relative; z-index: 1; padding: 6px 0; color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; }
+.card-sub:hover { color: var(--text); }
+.card-go { padding: 6px 0; color: var(--accent); font-weight: 700; }
+/* 카드 아무 곳이나 눌러도 원정 출발 */
+.card-go::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-go:focus-visible { outline: none; }
+.card-go:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* ---------- 픽셀 캐릭터 줄 ---------- */
+.lineup { display: flex; justify-content: center; margin-top: 44px; border-bottom: 4px solid #4a3a8c; }
+.lineup a { width: 104px; display: flex; flex-direction: column; align-items: center; position: relative; }
+.lineup-pix { display: block; width: 144px; height: 152px; overflow: hidden; }
+.lineup-pix canvas { display: block; width: 144px; height: 160px; image-rendering: pixelated; }
+.lineup b { position: absolute; top: calc(100% + 12px); font-size: .85rem; font-weight: 500; color: var(--text-dim); white-space: nowrap; }
+.lineup a:hover b, .lineup a:focus-visible b { color: var(--accent); }
+.lineup:empty { display: none; }
+
+@media (max-width: 900px) {
+  .lineup { display: grid; grid-template-columns: repeat(4, 72px); justify-content: space-evenly; row-gap: 14px; border-bottom: 0; }
+  .lineup a { width: 72px; }
+  .lineup-pix { width: 72px; height: 76px; border-bottom: 3px solid #4a3a8c; box-sizing: content-box; }
+  .lineup-pix canvas { width: 72px; height: 80px; }
+  .lineup b { position: static; margin-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars, .hero-eyebrow, .hero-title span, .card { animation: none; }
+}

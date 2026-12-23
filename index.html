@@ -12,6 +12,7 @@
   <nav class="site-nav">
     <a href="index.html" class="logo">⚔️ KAIST 새마을 RPG</a>
     <ul>
+      <li><a href="game.html">원정</a></li>
       <li><a href="index.html" class="active">캐릭터</a></li>
       <li><a href="ranking.html">랭킹</a></li>
       <li><a href="battle.html">대결</a></li>
@@ -24,11 +25,12 @@
     <section class="hero">
       <p class="hero-eyebrow">PRESS START ▸ SEASON 1</p>
       <h1 class="hero-title">KAIST<br /><span>새마을 RPG</span></h1>
-      <p class="hero-sub">대전 유성구에 소환된 전설의 용사들. 당신의 캐릭터를 고르고 멀티버스 최강을 가려라.</p>
+      <p class="hero-sub">용사를 고르고 대한민국 지도를 누비며 각 지역의 주인과 싸우세요. 일곱 증표를 모으면 KAIST의 거위 대왕이 기다립니다.</p>
       <div class="hero-cta">
-        <a href="#roster" class="btn btn-primary" id="cta-start">▶ 게임 시작</a>
+        <a href="game.html" class="btn btn-primary" id="cta-start">▶ 게임 시작</a>
         <a href="ranking.html" class="btn btn-ghost" id="cta-ranking">👑 명예의 전당</a>
       </div>
+      <div class="lineup" id="lineup"></div>
     </section>
 
     <section id="roster">
@@ -40,6 +42,10 @@
   <footer class="site-footer">© KAIST 새마을 RPG Team</footer>
 
   <script src="js/data.js"></script>
+  <script src="js/game/core.js"></script>
+  <script src="js/game/pixel.js"></script>
+  <script src="js/game/sprites.js"></script>
+  <script src="js/pixel-site.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>

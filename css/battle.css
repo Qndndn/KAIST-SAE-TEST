@@ -16,6 +16,8 @@
 }
 .f-emoji { font-size: 4.5rem; margin: 14px 0 4px; animation: bob 2s ease-in-out infinite; }
 #fighter-b .f-emoji { animation-delay: 1s; }
+.f-emoji.pixel-on { height: 160px; margin: 10px 0 8px; font-size: 0; animation: none; }
+.f-emoji.pixel-on canvas { width: 144px; height: 160px; image-rendering: pixelated; }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 .f-title { color: var(--text-dim); font-size: .85rem; margin-bottom: 12px; }
 .f-stats { display: grid; gap: 6px; text-align: left; }
@@ -38,6 +40,9 @@
 }
 .fight-btn:hover { transform: scale(1.06); }
 .fight-btn:disabled { opacity: .5; cursor: wait; }
+.pixel-link { margin-top: 18px; }
+.pixel-link a { display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 700; background: var(--panel); border: 1px solid var(--panel-border); }
+.pixel-link a:hover, .pixel-link a:focus-visible { border-color: var(--accent); color: var(--accent); }
 
 .fighter.winner { transform: scale(1.04); box-shadow: 0 0 0 3px var(--gold), 0 0 40px #ffd34d88; }
 .fighter.loser { opacity: .45; filter: grayscale(.7); }

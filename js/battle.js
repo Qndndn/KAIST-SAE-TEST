@@ -8,6 +8,7 @@
   const fB = document.getElementById("fighter-b");
   const btn = document.getElementById("fight-btn");
   const log = document.getElementById("battle-log");
+  const pixelLink = document.getElementById("pixel-link");
 
   const options = chars.map((c) => `<option value="${c.id}">${c.emoji} ${c.name}</option>`).join("");
   selA.innerHTML = options;
@@ -21,7 +22,7 @@
   function renderFighter(el, c) {
     el.classList.remove("winner", "loser");
     el.querySelector(".f-body").innerHTML = `
-      <div class="f-emoji">${c.emoji}</div>
+      <div class="f-emoji" data-pixel="${c.id}" ${el === fB ? "data-flip" : ""}>${c.emoji}</div>
       <h2>${c.name}</h2>
       <div class="f-title">${c.title} · 종합 ${window.getTotalStat(c)}</div>
       <div class="f-stats">${window.STATS.map((s) => `
@@ -34,6 +35,8 @@
   function refresh() {
     renderFighter(fA, window.getCharacterById(selA.value));
     renderFighter(fB, window.getCharacterById(selB.value));
+    pixelLink.href = `game.html?mode=versus&a=${encodeURIComponent(selA.value)}&b=${encodeURIComponent(selB.value)}`;
+    if (window.sitePixels) window.sitePixels.scan();
     log.hidden = true;
   }
 

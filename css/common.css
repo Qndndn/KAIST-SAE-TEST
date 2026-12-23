@@ -74,7 +74,8 @@ button { font-family: inherit; cursor: pointer; }
 
 @media (max-width: 640px) {
   .site-nav { padding: 0 12px; }
-  .site-nav .logo { font-size: 1.05rem; }
-  .site-nav ul a { padding: 6px 8px; font-size: .85rem; }
+  .site-nav .logo { font-size: .95rem; white-space: nowrap; }
+  .site-nav ul { gap: 0; }
+  .site-nav ul a { padding: 6px 8px; font-size: .85rem; white-space: nowrap; }
   .page-title { font-size: 1.8rem; }
 }
